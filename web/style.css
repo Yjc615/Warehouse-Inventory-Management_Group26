@@ -1,0 +1,296 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #222;
+    background: #f5f5f5;
+    font-family: Tahoma, Verdana, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    background: #24445c;
+    color: white;
+}
+
+header > div {
+    flex: 1;
+}
+
+.eyebrow {
+    margin: 0;
+    font-size: 14px;
+}
+
+h1 {
+    margin: 4px 0;
+    font-size: 26px;
+}
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+h3 {
+    margin: 22px 0 12px;
+    font-size: 16px;
+}
+
+main {
+    max-width: 1180px;
+    margin: auto;
+    padding: 24px 20px;
+}
+
+section {
+    margin-bottom: 24px;
+    padding: 22px;
+    border: 1px solid #ccc;
+    background: white;
+}
+
+form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+input, textarea, button {
+    font: inherit;
+}
+
+input, textarea {
+    max-width: 100%;
+    padding: 9px;
+    border: 1px solid #999;
+    background: white;
+    color: #222;
+}
+
+button {
+    padding: 9px 16px;
+    border: 1px solid #24445c;
+    background: #24445c;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #c17d13;
+    outline-offset: 2px;
+}
+
+header button {
+    border-color: #ddd;
+}
+
+.hint {
+    color: #555;
+    font-size: 14px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    margin: 0;
+}
+
+.table-wrap {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 11px;
+    border-bottom: 1px solid #ddd;
+    white-space: nowrap;
+}
+
+th {
+    background: #eee;
+    font-size: 14px;
+}
+
+td button {
+    margin-right: 7px;
+    padding: 5px 9px;
+}
+
+.low {
+    color: #a23a17;
+    font-weight: bold;
+}
+
+#notice {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 14px;
+    border: 1px solid #b8c8d3;
+    background: white;
+    white-space: pre-line;
+}
+
+#notice:empty {
+    display: none;
+}
+
+#notice.error {
+    border-color: #a33229;
+    color: #8a2520;
+}
+
+.notice-action {
+    display: block;
+    margin-top: 10px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.empty-state {
+    margin: 12px 0 0;
+    color: #555;
+    font-style: italic;
+}
+
+.pending-panel {
+    border-color: #c17d13;
+    background: #fffaf0;
+}
+
+.pending-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pending-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #e7d4b5;
+}
+
+.pending-item button {
+    flex-shrink: 0;
+}
+
+#order-form {
+    display: block;
+}
+
+#order-form label {
+    max-width: 560px;
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+}
+
+#login-panel {
+    max-width: 750px;
+}
+
+dialog {
+    width: min(440px, calc(100% - 32px));
+    padding: 22px;
+    border: 1px solid #999;
+    color: #222;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.confirmation-form {
+    display: block;
+}
+
+#confirmation-message {
+    white-space: pre-line;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    header > div {
+        flex-basis: 100%;
+    }
+
+    main {
+        padding: 16px 12px;
+    }
+
+    section {
+        padding: 18px 14px;
+    }
+
+    form {
+        display: block;
+    }
+
+    label {
+        margin-bottom: 12px;
+    }
+
+    input {
+        width: 100%;
+    }
+
+    .section-title {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    button {
+        min-height: 42px;
+    }
+}

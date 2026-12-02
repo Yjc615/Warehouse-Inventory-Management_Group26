@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse Inventory</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div><p class="eyebrow">Group 26 / COMP 3500SEF</p><h1>Warehouse Inventory</h1></div><p id="account"></p><button id="logout" hidden>Sign out</button></header>
+  <main>
+    <section id="login-panel">
+      <h2>Sign in</h2><p>Sign in to view inventory or manage stock.</p>
+      <form id="login"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button></form>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <div id="workspace" hidden>
+      <section id="pending-panel" class="pending-panel" hidden>
+        <h2>Unconfirmed requests</h2>
+        <p class="hint">The result of a previous write in this browser tab was not confirmed. Clicking <strong>Retry original request</strong> resends the exact original request with the same request key: if it was already saved on the server, it will not be applied twice; if it did not reach the server earlier, retrying will execute it once.</p>
+        <ul id="pending-list" class="pending-list"></ul>
+      </section>
+      <section><div class="section-title"><h2>Inventory</h2><button id="refresh">Refresh records</button></div><form id="search"><label>Search SKU or name<input name="q" type="search" maxlength="100"></label><button>Search</button></form><div class="table-wrap"><table><thead><tr><th>SKU</th><th>Product</th><th>On hand</th><th>Reserved</th><th>Available</th><th>Threshold</th><th>Status</th></tr></thead><tbody id="products"></tbody></table></div><p id="products-empty" class="empty-state" hidden>No matching products.</p></section>
+      <section id="catalogue" hidden>
+        <h2>Products</h2>
+        <h3>Create a product</h3>
+        <form id="product-form"><label>SKU<input name="sku" pattern="[A-Z0-9][A-Z0-9_\-]{0,39}" maxlength="40" title="Use 1-40 uppercase letters, digits, hyphens or underscores (starting with a letter or digit)." required></label><label>Name<input name="name" maxlength="100" required></label><label>Low-stock threshold<input name="threshold" type="number" min="0" max="1000000000" step="1" value="5" required></label><button>Create product</button></form>
+        <h3>Delete a product</h3>
+        <form id="delete-product-form"><label>SKU<input name="sku" pattern="[A-Z0-9][A-Z0-9_\-]{0,39}" maxlength="40" title="Use 1-40 uppercase letters, digits, hyphens or underscores (starting with a letter or digit)." required></label><button>Delete product</button></form>
+        <p class="hint">Clear the stock and resolve any reservations before deleting a product. Past orders and ledger entries are kept.</p>
+      </section>
+      <section id="operations" hidden>
+        <h2>Stock operations</h2>
+        <h3>Receive stock</h3>
+        <form id="receipt-form"><label>SKU<input name="sku" pattern="[A-Z0-9][A-Z0-9_\-]{0,39}" maxlength="40" title="Use 1-40 uppercase letters, digits, hyphens or underscores (starting with a letter or digit)." required></label><label>Quantity<input name="quantity" type="number" min="1" max="1000000000" step="1" required></label><button>Receive stock</button></form>
+        <h3>Delete stock</h3>
+        <form id="delete-stock-form"><label>SKU<input name="sku" pattern="[A-Z0-9][A-Z0-9_\-]{0,39}" maxlength="40" title="Use 1-40 uppercase letters, digits, hyphens or underscores (starting with a letter or digit)." required></label><label>Quantity<input name="quantity" type="number" min="1" max="1000000000" step="1" required></label><button>Delete stock</button></form>
+        <h3>Reserve an outbound order</h3>
+        <form id="order-form"><label>Order lines<textarea name="lines" rows="4" placeholder="BOLT-01,30&#10;BOX-01,10" required></textarea></label><p class="hint">One line per product: SKU,quantity. Use whole units and at most 20 products.</p><button>Reserve order</button></form>
+      </section>
+      <section>
+        <h2>Orders</h2>
+        <form id="orders-search"><label>Search orders<input name="q" type="search" maxlength="100" placeholder="Order ID, SKU, status or user"></label><button>Search</button></form>
+        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Items</th><th>Status</th><th>Version</th><th>Created by</th><th>Action</th></tr></thead><tbody id="orders"></tbody></table></div>
+        <p id="orders-empty" class="empty-state" hidden>No matching orders.</p>
+      </section>
+      <section>
+        <h2>Stock ledger</h2>
+        <form id="movements-search"><label>Search ledger<input name="q" type="search" maxlength="100" placeholder="SKU, movement, order, user or date"></label><button>Search</button></form>
+        <div class="table-wrap"><table><thead><tr><th>Entry</th><th>SKU</th><th>Movement</th><th>Units</th><th>Order</th><th>Actor</th><th>Recorded at</th></tr></thead><tbody id="movements"></tbody></table></div>
+        <p id="movements-empty" class="empty-state" hidden>No matching ledger entries.</p>
+      </section>
+    </div>
+  </main>
+  <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
+    <form method="dialog" class="confirmation-form">
+      <h2 id="confirmation-title">Confirm deletion</h2>
+      <p id="confirmation-message"></p>
+      <div class="dialog-actions"><button value="no" autofocus>No</button><button value="yes">Yes</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
